@@ -1,0 +1,55 @@
+# Mas Can Torrent · web de demostració
+
+Casa rural de la Maria i en Miquel a Molló (vall de Camprodon, Ripollès). Web estàtica
+en català i castellà feta per ensenyar-la als propietaris. Té `noindex` fins que la
+validin.
+
+## Com funciona
+
+- `src/pagina.html` és l'única font. Els textos van en parelles `[[català||castellano]]`.
+- `python build.py` genera `index.html` (CA) i `es/index.html` (ES). No editeu aquests dos
+  fitxers a mà.
+- Macros: `{{IMG:nom}}` (src, srcset i mides de `assets/img/nom-<amplada>.webp`),
+  `{{I:nom}}` (icona Phosphor de `assets/icons/`), `{{R}}` (arrel relativa), `{{LANG}}`,
+  `{{ALT}}`, `{{SPRITE}}`.
+- El build s'atura si queda algun `[[`, `{{` o un guió llarg.
+- `python tools/prep.py` torna a fer les imatges des de `_fonts/` (no és al repo: són les
+  fotos originals descarregades, 17 MB).
+- Per provar-la: `python -m http.server 8195` des d'aquesta carpeta.
+
+Sense dependències: Archivo autoallotjada, icones Phosphor en línia, CSS i JS propis.
+El formulari no envia res a cap servidor: munta el missatge i obre WhatsApp
+(637 221 906) o el correu.
+
+## D'on surten les dades
+
+| Dada | Font |
+| --- | --- |
+| Nom, telèfon 637 221 906, correu, fotos de cavalls, alba, km 0, xec regal | Instagram @mascantorrent |
+| Interiors, habitacions, animals, margarides, bolets | Fitxa d'Escapada Rural (fotos pujades per la propietària) |
+| Foto de l'exterior amb la taula | Fitxa de Sensación Rural |
+| 8 places (fins a 10), 4 dobles, 2 banys, llar de foc, mascota, hort, sopars, idiomes | Escapada Rural i Sensación Rural |
+| 4,5 amb 51 opinions | Google Maps |
+| 14 opinions | Escapada Rural |
+| Adreça Veïnat de Ginestosa s/n, 17868 Molló, i punt del mapa | Fitxes dels portals + OpenStreetMap |
+| Registre PG-000098 | Fitxes dels portals |
+
+Els temes de les opinions estan resumits, no copiats.
+
+## Pendent de confirmar amb la Maria i en Miquel
+
+- **Fotos amb marca d'aigua.** Les d'interior i dels animals vénen d'Escapada Rural i
+  porten el seu logo. Cal demanar-los els originals i tornar a passar `tools/prep.py`.
+- **Places:** 8 o fins a 10? La web diu «8 persones, fins a 10 consultant-ho».
+- **Distància:** un portal diu «a 4 km de Molló», però el punt d'OpenStreetMap queda a
+  menys d'1 km del poble. Confirmar l'adreça i el punt del mapa.
+- **Oferta entre setmana** («us regalem una nit més»): surt a Escapada Rural, confirmar
+  que segueix vigent.
+- **Lloguer per habitacions:** Sensación Rural en parla i diu «des de 30 €». No s'ha posat
+  a la web; preguntar si encara ho fan.
+- **Telèfon fix 972 74 02 58** (d'un blog antic): no s'ha posat.
+- **Política de cancel·lació** (del 2015) i distintiu Q de Qualitat: no s'han posat.
+- **Llocs propers:** confirmar que Molló Parc continua obert; horaris de Teisa i bus.
+- **Xec regal:** la imatge és la de Nadal de l'Instagram. Millor una de neutra.
+- **Pàgines legals** (avís legal i privacitat) amb les dades del titular.
+- Treure el `noindex` de `src/pagina.html` quan la validin.

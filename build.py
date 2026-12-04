@@ -8,6 +8,8 @@ Marques de la plantilla:
   {{IMG:nom}}    src + srcset + width/height de assets/img/nom-<amplada>.webp
   {{I:nom}}      icona de Phosphor (assets/icons/nom.svg) com a <svg><use>
   {{SPRITE}}     on s'insereixen les icones fetes servir (un sol cop)
+  {{URL}}        adreça pública de l'arrel (per a og:image, hreflang i JSON-LD);
+                 canvieu URL quan la web tingui domini propi
 Ús: python build.py   (des de la carpeta de la web)
 No feu servir dos claudàtors seguits dins la pàgina: xoquen amb les marques d'idioma.
 """
@@ -22,6 +24,7 @@ IMG = re.compile(r'\{\{IMG:([a-z0-9\-]+)\}\}')
 ICO = re.compile(r'\{\{I:([a-z0-9\-]+)\}\}')
 DIR_IMG = ARREL / 'assets' / 'img'
 DIR_ICO = ARREL / 'assets' / 'icons'
+URL = 'https://webnovadigitalstudio-rgb.github.io/mas-can-torrent/'
 
 
 def variants(nom):
@@ -57,7 +60,7 @@ for lang, desti, r, alt in (('ca', ARREL / 'index.html', '', 'es/'), ('es', ARRE
     html = IMG.sub(lambda m: img_attrs(m.group(1), r), html)
     html = ICO.sub(lambda m: f'<svg class="ic" aria-hidden="true"><use href="#i-{m.group(1)}"/></svg>', html)
     html = html.replace('{{SPRITE}}', sprite(icones))
-    html = html.replace('{{R}}', r).replace('{{LANG}}', lang).replace('{{ALT}}', alt)
+    html = html.replace('{{URL}}', URL).replace('{{R}}', r).replace('{{LANG}}', lang).replace('{{ALT}}', alt)
     if '[[' in html or '||]]' in html or '{{' in html:
         raise SystemExit(f'Marca sense tancar a la versió {lang}')
     if '—' in html or '–' in html:

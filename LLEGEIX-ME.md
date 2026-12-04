@@ -4,6 +4,11 @@ Casa rural de la Maria i en Miquel a Molló (vall de Camprodon, Ripollès). Web 
 en català i castellà feta per ensenyar-la als propietaris. Té `noindex` fins que la
 validin.
 
+**Publicada a https://webnovadigitalstudio-rgb.github.io/mas-can-torrent/** (repo públic
+amb GitHub Pages, branca `main`). Fer push a `main` = publicar; tarda un minut o dos.
+Si passa a tenir domini propi, canvieu `URL` a `build.py` (l'usen og:image, hreflang i
+el JSON-LD) i torneu a fer el build.
+
 ## Com funciona
 
 - `src/pagina.html` és l'única font. Els textos van en parelles `[[català||castellano]]`.
@@ -11,11 +16,13 @@ validin.
   fitxers a mà.
 - Macros: `{{IMG:nom}}` (src, srcset i mides de `assets/img/nom-<amplada>.webp`),
   `{{I:nom}}` (icona Phosphor de `assets/icons/`), `{{R}}` (arrel relativa), `{{LANG}}`,
-  `{{ALT}}`, `{{SPRITE}}`.
+  `{{ALT}}`, `{{SPRITE}}`, `{{URL}}` (adreça pública absoluta).
 - El build s'atura si queda algun `[[`, `{{` o un guió llarg.
 - `python tools/prep.py` torna a fer les imatges des de `_fonts/` (no és al repo: són les
   fotos originals descarregades, 17 MB).
 - Per provar-la: `python -m http.server 8195` des d'aquesta carpeta.
+- `assets/img/og.jpg` és la imatge que surt en compartir l'enllaç (1200x630, la fa
+  `tools/prep.py`).
 
 Sense dependències: Archivo autoallotjada, icones Phosphor en línia, CSS i JS propis.
 El formulari no envia res a cap servidor: munta el missatge i obre WhatsApp

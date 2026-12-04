@@ -67,10 +67,10 @@ for nom, (font, retall, amplades) in IMATGES.items():
         mides.append(f'{a}x{alt}')
     print(f'{nom:16} {" ".join(mides)}')
 
-# Imatge per compartir l'enllaç (WhatsApp, xarxes): JPG 1200x630 de la posta amb el cavall
-im = Image.open(F / 'ig' / 'DgYTyS6iNWn.jpg').convert('RGB')
+# Imatge per compartir l'enllaç (WhatsApp, xarxes): JPG 1200x630 de la casa des del jardí
+im = Image.open(F / 'sr' / 'exterior.webp').convert('RGB')
 w = im.width
 h = round(w * 630 / 1200)
-top = max(0, min(im.height - h, round(im.height * 0.405)))
-im.crop((0, top, w, top + h)).resize((1200, 630), Image.LANCZOS).save(OUT / 'og.jpg', 'JPEG', quality=82, optimize=True, progressive=True)
+top = max(0, min(im.height - h, round((im.height - h) * 0.6)))
+im.crop((0, top, w, top + h)).resize((1200, 630), Image.LANCZOS).save(OUT / 'og.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
 print('og               1200x630 (jpg)')

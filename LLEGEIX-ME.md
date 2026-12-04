@@ -35,13 +35,19 @@ El formulari no envia res a cap servidor: munta el missatge i obre WhatsApp
 | Nom, telèfon 637 221 906, correu, fotos de cavalls, alba, km 0, xec regal | Instagram @mascantorrent |
 | Interiors, habitacions, animals, margarides, bolets | Fitxa d'Escapada Rural (fotos pujades per la propietària) |
 | Foto de l'exterior amb la taula | Fitxa de Sensación Rural |
-| 8 places (fins a 10), 4 dobles, 2 banys, llar de foc, mascota, hort, sopars, idiomes | Escapada Rural i Sensación Rural |
+| 8 places (fins a 10), 4 dobles, 2 banys, llar de foc, mascota, hort, barbacoa, idiomes | Escapada Rural i Sensación Rural |
 | 4,5 amb 51 opinions | Google Maps |
 | 14 opinions | Escapada Rural |
 | Adreça Veïnat de Ginestosa s/n, 17868 Molló, i punt del mapa | Fitxes dels portals + OpenStreetMap |
 | Registre PG-000098 | Fitxes dels portals |
 
 Els temes de les opinions estan resumits, no copiats.
+
+Canvis del 04/12/2026 després de la primera revisió:
+- De l'hort a la taula només diu l'hort ecològic i la barbacoa. S'han tret els sopars,
+  les visites de dia amb suplement i la pregunta «Es pot sopar a la casa?».
+- A la portada la foto gran és la casa i la del cavall és la petita (es ven la casa).
+  La imatge per compartir l'enllaç també és la casa.
 
 ## Pendent de confirmar amb la Maria i en Miquel
 

@@ -175,14 +175,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__fotos { position: relative; padding: 0 0 48px 13%; }
 .hero__gran img {
   width: 100%; aspect-ratio: 4 / 5; max-height: calc(100dvh - var(--nav-h) - 110px);
-  object-fit: cover; border-radius: var(--r);
+  object-fit: cover; object-position: 20% 50%; border-radius: var(--r);
 }
 .hero__petita {
   position: absolute; left: 0; bottom: 0; width: 46%;
   border-radius: calc(var(--r) + 6px); padding: 6px; background: var(--bg);
   box-shadow: var(--ombra);
 }
-.hero__petita img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
+.hero__petita img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 80%; border-radius: var(--r); }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding-top: 28px; }

@@ -4,12 +4,17 @@ _fonts/ig  fotos de l'Instagram @mascantorrent (portades de /p/<codi>/media/?siz
 _fonts/er  fotos de la fitxa d'Escapada Rural (pujades per la propietària; porten la
            marca d'aigua del portal: cal substituir-les pels originals)
 _fonts/sr  foto principal de la fitxa de Sensación Rural (sense marca)
+_fonts/prop fotos que ens han passat els propietaris (18/12/2026): els originals sense marca
+           de quatre fotos d'Escapada Rural (el número és el de _fonts/er) i tres de cavalls
 
-Ús: python tools/prep.py   (des de l'arrel del projecte)
+Ús: python tools/prep.py [nom ...]   (des de l'arrel del projecte)
+Sense noms les refà totes; amb noms, només aquestes (i n'esborra les mides velles).
 Genera assets/img/<nom>-<amplada>.webp i imprimeix les mides per al srcset.
 """
+import re
+import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 ARREL = Path(__file__).resolve().parent.parent
 F = ARREL / '_fonts'
@@ -17,10 +22,11 @@ OUT = ARREL / 'assets' / 'img'
 OUT.mkdir(parents=True, exist_ok=True)
 
 ER = {p.name[:2]: p for p in (F / 'er').glob('*.webp')}
+P = F / 'prop'
 
 # nom: (font, retall en fraccions (x0, y0, x1, y1) o None, amplades)
 IMATGES = {
-    'cavall-posta':   (F / 'ig' / 'DgYTyS6iNWn.jpg', None, (940, 620)),
+    'finestra':       (P / 'finestra-50.webp', None, (1024, 620)),
     'exterior':       (F / 'sr' / 'exterior.webp', None, (1024, 640)),
     'alba-costabona': (F / 'ig' / 'DgMr24LA7eE.jpg', (0, 0, 1, 0.482), (1080, 640)),
     'santa-cecilia':  (F / 'ig' / 'DIdaQzFoKQc.jpg', (0, 0, 1, 0.68), (1080, 640)),
@@ -30,17 +36,20 @@ IMATGES = {
     # interiors i exteriors (Escapada Rural)
     'sala':           (ER['05'], None, (1600, 900)),
     'menjador':       (ER['14'], None, (1600, 900)),
+    'taula':          (P / 'taula-41.jpg', None, (1024, 640)),
     'cuina':          (ER['08'], None, (1200, 700)),
     'terrassa':       (ER['17'], None, (1200, 700)),
     'jocs':           (ER['49'], None, (1200, 700)),
     'escala':         (ER['53'], None, (1200, 700)),
-    'hab-1':          (ER['04'], None, (1200, 700)),
+    'hab-1':          (P / 'hab-arc-35.jpg', None, (1024, 700)),
     'hab-2':          (ER['43'], None, (1200, 700)),
-    'hab-3':          (ER['69'], None, (1200, 700)),
+    'hab-3':          (P / 'hab-rentamans-69.jpg', None, (1024, 700)),
     'hab-4':          (ER['10'], None, (1200, 700)),
     # granja
     'euga-poltre':    (ER['58'], None, (1000, 620)),
-    'poltres':        (ER['28'], None, (675, 480)),
+    'poltres':        (P / 'poltres-muntanya.jpg', None, (1000, 620)),
+    'cavalls-muntanya': (P / 'cavalls-muntanya.jpg', None, (1000, 620)),
+    'migdiada':       (P / 'cavall-migdiada.jpg', None, (1000, 620)),
     'ruc':            (ER['61'], None, (1000, 620)),
     'gall':           (ER['25'], None, (675, 480)),
     'gallines':       (ER['23'], None, (1000, 620)),
@@ -54,8 +63,18 @@ IMATGES = {
     'bolets':         (ER['32'], None, (675, 480)),
 }
 
+tries = sys.argv[1:]
+for nom in tries:
+    if nom not in IMATGES:
+        raise SystemExit(f'No hi ha cap imatge que es digui {nom}')
+
 for nom, (font, retall, amplades) in IMATGES.items():
-    im = Image.open(font).convert('RGB')
+    if tries and nom not in tries:
+        continue
+    for vella in OUT.glob(f'{nom}-*.webp'):
+        if re.fullmatch(rf'{re.escape(nom)}-\d+\.webp', vella.name):
+            vella.unlink()
+    im = ImageOps.exif_transpose(Image.open(font)).convert('RGB')
     if retall:
         w, h = im.size
         im = im.crop((int(retall[0] * w), int(retall[1] * h), int(retall[2] * w), int(retall[3] * h)))
@@ -66,6 +85,9 @@ for nom, (font, retall, amplades) in IMATGES.items():
         im.resize((a, alt), Image.LANCZOS).save(OUT / f'{nom}-{a}.webp', 'WEBP', quality=78, method=6)
         mides.append(f'{a}x{alt}')
     print(f'{nom:16} {" ".join(mides)}')
+
+if tries:
+    raise SystemExit
 
 # Imatge per compartir l'enllaç (WhatsApp, xarxes): JPG 1200x630 de la casa des del jardí
 im = Image.open(F / 'sr' / 'exterior.webp').convert('RGB')

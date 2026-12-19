@@ -10,9 +10,12 @@ Marques de la plantilla:
   {{SPRITE}}     on s'insereixen les icones fetes servir (un sol cop)
   {{URL}}        adreça pública de l'arrel (per a og:image, hreflang i JSON-LD);
                  canvieu URL quan la web tingui domini propi
+L'estil i el JS porten ?v=<empremta> perquè els mòbils no es quedin la versió vella
+(GitHub Pages els deixa 10 minuts a la memòria cau).
 Ús: python build.py   (des de la carpeta de la web)
 No feu servir dos claudàtors seguits dins la pàgina: xoquen amb les marques d'idioma.
 """
+import hashlib
 import re
 from pathlib import Path
 from PIL import Image
@@ -25,6 +28,11 @@ ICO = re.compile(r'\{\{I:([a-z0-9\-]+)\}\}')
 DIR_IMG = ARREL / 'assets' / 'img'
 DIR_ICO = ARREL / 'assets' / 'icons'
 URL = 'https://webnovadigitalstudio-rgb.github.io/mas-can-torrent/'
+VERSIONATS = ('assets/css/estil.css', 'assets/js/main.js')
+
+
+def empremta(rel):
+    return hashlib.sha1((ARREL / rel).read_bytes()).hexdigest()[:8]
 
 
 def variants(nom):
@@ -61,6 +69,10 @@ for lang, desti, r, alt in (('ca', ARREL / 'index.html', '', 'es/'), ('es', ARRE
     html = ICO.sub(lambda m: f'<svg class="ic" aria-hidden="true"><use href="#i-{m.group(1)}"/></svg>', html)
     html = html.replace('{{SPRITE}}', sprite(icones))
     html = html.replace('{{URL}}', URL).replace('{{R}}', r).replace('{{LANG}}', lang).replace('{{ALT}}', alt)
+    for rel in VERSIONATS:
+        if html.count(f'{rel}"') != 1:
+            raise SystemExit(f'No trobo {rel} a la versió {lang}')
+        html = html.replace(f'{rel}"', f'{rel}?v={empremta(rel)}"')
     if '[[' in html or '||]]' in html or '{{' in html:
         raise SystemExit(f'Marca sense tancar a la versió {lang}')
     if '—' in html or '–' in html:

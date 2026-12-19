@@ -171,6 +171,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weight: 680; line-height: 1.02; letter-spacing: -.03em; max-width: 12ch; }
 .hero__sub { margin-top: 24px; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--tinta-2); max-width: 36ch; }
+.hero__mascota {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;
+  padding: 9px 18px 9px 13px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent-text);
+  font-weight: 620; font-size: 1.02rem;
+}
+.hero__mascota .ic { width: 22px; height: 22px; flex: none; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .hero__fotos { position: relative; padding: 0 0 48px 13%; }
 .hero__gran img {
@@ -222,6 +229,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .cap p:not(.cella) { margin-top: 18px; color: var(--tinta-2); font-size: 1.125rem; }
 
 section { scroll-margin-top: var(--nav-h); }
+
+/* Les dues cases: capçalera de cada casa i plantes de la gran */
+.subcap { max-width: 62ch; margin: clamp(8px, 1.5vw, 20px) 0 24px; }
+.subcap h3 { margin-top: 8px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
+.subcap p:not(.cella) { margin-top: 14px; color: var(--tinta-2); font-size: 1.1rem; }
+.plantes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: 0 0 clamp(28px, 3.5vw, 44px); }
+.plantes > div { border-top: 1px solid var(--linia); padding-top: 14px; }
+.plantes dt { font-weight: 640; }
+.plantes dd { margin: 4px 0 0; color: var(--tinta-2); font-size: .95rem; line-height: 1.45; }
+@media (max-width: 900px) { .plantes { grid-template-columns: 1fr 1fr; gap: 18px 20px; } }
+@media (max-width: 520px) { .plantes { grid-template-columns: 1fr; } }
+.petita {
+  margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--linia);
+}
 .casa, .taula, .opinions, .regal, .reserva, .arribar, .faq { padding-block: clamp(72px, 9vw, 128px); }
 
 /* La casa: graella */
@@ -234,13 +256,13 @@ section { scroll-margin-top: var(--nav-h); }
 .bento figure img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: var(--r); }
 .bento figcaption, .mosaic figcaption, .llocs__foto figcaption { padding-top: 10px; font-size: .9rem; color: var(--tinta-2); }
 .b-sala { grid-column: 1 / 3; grid-row: 1 / 3; }
-.b-menjador { grid-column: 3 / 5; grid-row: 1; }
-.b-taula { grid-column: 3 / 5; grid-row: 2; }
+.b-taula { grid-column: 3 / 5; grid-row: 1; }
 .b-taula img { object-position: 50% 80%; }
-.b-cuina { grid-column: 1; grid-row: 3; }
-.b-terrassa { grid-column: 2; grid-row: 3; }
-.b-jocs { grid-column: 3; grid-row: 3; }
-.b-escala { grid-column: 4; grid-row: 3; }
+.b-cuina { grid-column: 3; grid-row: 2; }
+.b-terrassa { grid-column: 4; grid-row: 2; }
+.b-escala { grid-column: 1; grid-row: 3; }
+.b-jocs { grid-column: 2; grid-row: 3; }
+.b-menjador { grid-column: 3 / 5; grid-row: 3; }
 .b-equip {
   grid-column: 1 / 5; grid-row: 4;
   background: var(--superficie); border: 1px solid var(--linia); border-radius: var(--r);
@@ -273,6 +295,9 @@ section { scroll-margin-top: var(--nav-h); }
 .habs__cap p { color: var(--tinta-2); max-width: 52ch; }
 .habs__fila { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: 14px; }
 .habs__fila img { width: 100%; height: clamp(200px, 22vw, 300px); object-fit: cover; border-radius: var(--r); }
+.habs__fila--2 { grid-template-columns: 1fr 1fr; }
+.habs__fila--2 img { height: clamp(240px, 27vw, 380px); }
+.habs__fila--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) {
   .habs__fila {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
@@ -380,20 +405,13 @@ section { scroll-margin-top: var(--nav-h); }
 }
 .reserva .cella { color: #F2A27E; }
 .reserva__intro { margin-top: 16px; color: var(--bosc-tinta-2); font-size: 1.1rem; max-width: 50ch; }
-.oferta {
-  display: flex; gap: 12px; align-items: flex-start; margin-top: 24px;
-  padding: 14px 18px; border-radius: var(--r-camp);
-  background: color-mix(in srgb, var(--bosc-tinta) 9%, transparent);
-  font-weight: 500;
-}
-.oferta .ic { width: 22px; height: 22px; color: #F2A27E; margin-top: 2px; }
 form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; margin-top: 32px; }
 .camp { display: grid; gap: 8px; align-content: start; }
 .camp--ample { grid-column: 1 / -1; }
 .camp label { font-weight: 600; font-size: .95rem; }
 .camp label span { font-weight: 400; color: var(--bosc-tinta-2); }
 .camp input, .camp textarea {
-  width: 100%; font: inherit; font-size: 1rem; color: var(--bosc-tinta);
+  width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--bosc-tinta);
   background: var(--bosc-camp); border: 1.5px solid color-mix(in srgb, var(--bosc-tinta) 28%, transparent);
   border-radius: var(--r-camp); padding: 12px 14px; min-height: 48px;
   transition: border-color .2s;
@@ -405,6 +423,18 @@ form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18p
 .camp input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.7); }
 .camp--check { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
 .camp--check input { width: 22px; height: 22px; min-height: 0; accent-color: #F2A27E; padding: 0; }
+.tria { border: 0; padding: 0; margin: 0; min-width: 0; }
+.tria legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: .95rem; }
+.tria__opcions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tria__opcions label {
+  display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+  padding: 10px 16px 10px 12px; border-radius: 999px; font-weight: 500; font-size: .95rem;
+  border: 1.5px solid color-mix(in srgb, var(--bosc-tinta) 28%, transparent);
+  transition: border-color .2s, background-color .2s;
+}
+.tria__opcions label:hover { border-color: color-mix(in srgb, var(--bosc-tinta) 50%, transparent); }
+.tria__opcions label:has(input:checked) { border-color: #F2A27E; background: rgba(242, 162, 126, .14); }
+.tria__opcions input { width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; accent-color: #F2A27E; }
 .error { color: #FFB4A6; font-size: .9rem; }
 .form__botons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px; }
 .reserva .boto--ple { background: #F2A27E; color: #18211C; }
@@ -423,7 +453,7 @@ form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18p
 .reserva__contacte a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .reserva__contacte > p { margin-top: 18px; color: var(--bosc-tinta-2); font-size: .95rem; }
 @media (max-width: 900px) {
-  .reserva__in { grid-template-columns: 1fr; }
+  .reserva__in { grid-template-columns: minmax(0, 1fr); }
   .wrap.reserva { width: 100%; }
   .reserva__in { border-radius: 0; }
 }

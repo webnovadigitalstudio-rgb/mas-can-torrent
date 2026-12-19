@@ -70,10 +70,10 @@
   // Formulari de reserva: munta el missatge i obre WhatsApp o el correu
   const T = es
     ? { hola: 'Hola! Quería consultar disponibilidad en Mas Can Torrent.', nom: 'Nombre', ent: 'Entrada', sor: 'Salida',
-        nits: (n) => `${n} ${n === 1 ? 'noche' : 'noches'}`, pers: 'Personas', masc: 'Venimos con una mascota.',
+        nits: (n) => `${n} ${n === 1 ? 'noche' : 'noches'}`, pers: 'Personas', casa: 'Casa', masc: 'Venimos con una mascota.',
         msg: 'Mensaje', assumpte: 'Disponibilidad en Mas Can Torrent' }
     : { hola: 'Hola! Voldria consultar disponibilitat a Mas Can Torrent.', nom: 'Nom', ent: 'Entrada', sor: 'Sortida',
-        nits: (n) => `${n} ${n === 1 ? 'nit' : 'nits'}`, pers: 'Persones', masc: 'Venim amb una mascota.',
+        nits: (n) => `${n} ${n === 1 ? 'nit' : 'nits'}`, pers: 'Persones', casa: 'Casa', masc: 'Venim amb una mascota.',
         msg: 'Missatge', assumpte: 'Disponibilitat a Mas Can Torrent' };
 
   const form = document.getElementById('form');
@@ -126,6 +126,8 @@
       `${T.sor}: ${dataBonica(sortida.value)} (${T.nits(nits)})`,
       `${T.pers}: ${pers}`,
     ];
+    const casa = form.querySelector('input[name="casa"]:checked');
+    if (casa && casa.value) linies.push(`${T.casa}: ${casa.value}`);
     if ($('f-mascota').checked) linies.push(T.masc);
     const extra = $('f-missatge').value.trim();
     if (extra) linies.push(`${T.msg}: ${extra}`);

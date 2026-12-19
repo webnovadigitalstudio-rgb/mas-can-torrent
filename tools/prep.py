@@ -28,6 +28,7 @@ P = F / 'prop'
 # nom: (font, retall en fraccions (x0, y0, x1, y1) o None, amplades)
 IMATGES = {
     'finestra':       (P / 'finestra-50.webp', None, (1024, 620)),
+    'cavall-posta':   (F / 'ig' / 'DgYTyS6iNWn.jpg', None, (944, 620)),
     'exterior':       (F / 'sr' / 'exterior.webp', None, (1024, 640)),
     'santa-cecilia':  (F / 'ig' / 'DIdaQzFoKQc.jpg', (0, 0, 1, 0.68), (1080, 640)),
     'km0':            (F / 'ig' / 'DeXihkegpxO.jpg', None, (1080, 640)),
@@ -44,18 +45,17 @@ IMATGES = {
     'hab-2':          (ER['43'], None, (1200, 700)),
     'hab-3':          (P / 'hab-rentamans-69.jpg', None, (1024, 700)),
     'hab-4':          (ER['10'], None, (1200, 700)),
+    'hab-barana':     (ER['04'], None, (1200, 700)),
     # granja
     'euga-poltre':    (ER['58'], None, (1000, 620)),
     'poltres':        (P / 'poltres-muntanya.jpg', None, (1000, 620)),
     'cavalls-muntanya': (P / 'cavalls-muntanya.jpg', None, (1000, 620)),
     'migdiada':       (P / 'cavall-migdiada.jpg', None, (1000, 620)),
-    'ruc':            (ER['61'], None, (1000, 620)),
     'gallines':       (P / 'gallines-gall.webp', None, (1000, 620)),
     'pollets':        (ER['57'], None, (1000, 620)),
     'conill':         (P / 'conills.webp', None, (1000, 620)),
     'gos':            (P / 'gos-labrador.webp', None, (1000, 620)),
     'oques':          (ER['26'], None, (1000, 620)),
-    'cavall-negre':   (ER['60'], None, (1000, 620)),
     # estacions
     'estiu':          (P / 'estiu-espigol.webp', None, (1000, 640)),
     'hivern':         (P / 'hivern-taula-arbre.webp', None, (1000, 640)),

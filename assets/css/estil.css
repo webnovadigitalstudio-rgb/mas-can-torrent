@@ -198,9 +198,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__petita img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 80%; border-radius: var(--r); }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding-top: 28px; }
-  .hero__fotos { padding: 0 0 40px 10%; }
-  .hero__gran img { max-height: none; aspect-ratio: 4 / 4.4; }
+  .hero { grid-template-columns: 1fr; min-height: 0; gap: 28px; padding-top: 20px; }
+  /* Al mòbil, les fotos primer i el títol a sota */
+  .hero__fotos { order: -1; padding: 0 0 40px 10%; }
+  .hero__gran img { max-height: none; aspect-ratio: 4 / 3.6; }
   .hero__petita { width: 52%; }
 }
 

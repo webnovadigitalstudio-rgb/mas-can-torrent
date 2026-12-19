@@ -4,8 +4,9 @@ _fonts/ig  fotos de l'Instagram @mascantorrent (portades de /p/<codi>/media/?siz
 _fonts/er  fotos de la fitxa d'Escapada Rural (pujades per la propietària; porten la
            marca d'aigua del portal: cal substituir-les pels originals)
 _fonts/sr  foto principal de la fitxa de Sensación Rural (sense marca)
-_fonts/prop fotos que ens han passat els propietaris (18/12/2026): els originals sense marca
-           de quatre fotos d'Escapada Rural (el número és el de _fonts/er) i tres de cavalls
+_fonts/prop fotos que ens han passat els propietaris (18-19/12/2026): els originals sense marca
+           de quatre fotos d'Escapada Rural (el número és el de _fonts/er), cavalls, gallines,
+           conills, el gos, l'espígol (estiu) i el jardí amb neu (hivern)
 
 Ús: python tools/prep.py [nom ...]   (des de l'arrel del projecte)
 Sense noms les refà totes; amb noms, només aquestes (i n'esborra les mides velles).
@@ -28,9 +29,7 @@ P = F / 'prop'
 IMATGES = {
     'finestra':       (P / 'finestra-50.webp', None, (1024, 620)),
     'exterior':       (F / 'sr' / 'exterior.webp', None, (1024, 640)),
-    'alba-costabona': (F / 'ig' / 'DgMr24LA7eE.jpg', (0, 0, 1, 0.482), (1080, 640)),
     'santa-cecilia':  (F / 'ig' / 'DIdaQzFoKQc.jpg', (0, 0, 1, 0.68), (1080, 640)),
-    'riu-ritort':     (F / 'ig' / 'DIoAmvHIJ6Y.jpg', None, (900, 560)),
     'km0':            (F / 'ig' / 'DeXihkegpxO.jpg', None, (1080, 640)),
     'xec-regal':      (F / 'ig' / 'DDwKk89IYkV.jpg', None, (1080, 640)),
     # interiors i exteriors (Escapada Rural)
@@ -51,14 +50,15 @@ IMATGES = {
     'cavalls-muntanya': (P / 'cavalls-muntanya.jpg', None, (1000, 620)),
     'migdiada':       (P / 'cavall-migdiada.jpg', None, (1000, 620)),
     'ruc':            (ER['61'], None, (1000, 620)),
-    'gall':           (ER['25'], None, (675, 480)),
-    'gallines':       (ER['23'], None, (1000, 620)),
+    'gallines':       (P / 'gallines-gall.webp', None, (1000, 620)),
     'pollets':        (ER['57'], None, (1000, 620)),
-    'conill':         (ER['70'], None, (1000, 620)),
-    'gos':            (ER['22'], None, (1000, 620)),
+    'conill':         (P / 'conills.webp', None, (1000, 620)),
+    'gos':            (P / 'gos-labrador.webp', None, (1000, 620)),
     'oques':          (ER['26'], None, (1000, 620)),
     'cavall-negre':   (ER['60'], None, (1000, 620)),
     # estacions
+    'estiu':          (P / 'estiu-espigol.webp', None, (1000, 640)),
+    'hivern':         (P / 'hivern-taula-arbre.webp', None, (1000, 640)),
     'margarides':     (ER['72'], None, (675, 480)),
     'bolets':         (ER['32'], None, (675, 480)),
 }

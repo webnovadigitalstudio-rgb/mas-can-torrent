@@ -76,8 +76,10 @@ Correccions de la família (19/12/2026):
   Tres plantes: a l'entrada dues habitacions, la cuina i el menjador amb la taula llarga;
   mitja planta avall, dos banys i una habitació; a dalt, una habitació amb tres llits;
   sota l'escala, la sala de jocs i un menjador petit (el de pedra).
-- Les habitacions de l'arc de pedra i de la barana van al davant i més grans (ho va
-  demanar la Iris: «les dues primeres fotos a l'inici»).
+- Habitacions: la de la barana de fusta (foto 04 d'Escapada Rural) **no és d'aquesta
+  casa** i s'ha tret. En queden quatre, que quadren amb el plànol (2 + 1 + 1), en dues
+  files de dues; la de l'arc de pedra va primera (la Iris volia les primeres al davant).
+- No hi ha ànecs: fora del text de la granja.
 - Mascota: a la portada, i remarcant que **només se n'admet una** (portada, xifres,
   formulari i preguntes).
 - No hi ha ruc. El fill del cavall i l'euga és el pollí (en castellà es manté «potro»).
@@ -96,9 +98,6 @@ Correccions de la família (19/12/2026):
 - **Places:** 8 o fins a 10? La web diu «8 persones, fins a 10 consultant-ho».
 - **Distància:** un portal diu «a 4 km de Molló», però el punt d'OpenStreetMap queda a
   menys d'1 km del poble. Confirmar l'adreça i el punt del mapa.
-- **Habitacions:** hi ha cinc fotos d'habitacions però el plànol de la família en diu
-  quatre (2 + 1 + 1). Potser alguna foto és repetida o el plànol és aproximat: per això la
-  web no en diu el nombre.
 - **Fotos noves:** la família n'ha de passar més (hivern de més qualitat, conills).
   Van a `_fonts/prop` i es canvia la font a `tools/prep.py`.
 - **Telèfon fix 972 74 02 58** (d'un blog antic): no s'ha posat.

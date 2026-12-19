@@ -297,7 +297,6 @@ section { scroll-margin-top: var(--nav-h); }
 .habs__fila img { width: 100%; height: clamp(200px, 22vw, 300px); object-fit: cover; border-radius: var(--r); }
 .habs__fila--2 { grid-template-columns: 1fr 1fr; }
 .habs__fila--2 img { height: clamp(240px, 27vw, 380px); }
-.habs__fila--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .habs__fila + .habs__fila { margin-top: 14px; }
 @media (max-width: 900px) {
   .habs__fila {

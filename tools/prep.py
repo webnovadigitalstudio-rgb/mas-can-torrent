@@ -45,7 +45,6 @@ IMATGES = {
     'hab-2':          (ER['43'], None, (1200, 700)),
     'hab-3':          (P / 'hab-rentamans-69.jpg', None, (1024, 700)),
     'hab-4':          (ER['10'], None, (1200, 700)),
-    'hab-barana':     (ER['04'], None, (1200, 700)),
     # granja
     'euga-poltre':    (ER['58'], None, (1000, 620)),
     'poltres':        (P / 'poltres-muntanya.jpg', None, (1000, 620)),
